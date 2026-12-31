@@ -50,26 +50,27 @@
       <div class="shell sc-shell">
         <h2>書類撮影アプリとは</h2>
         <p>「書類撮影アプリ」は、お助けAI城里センターが提供する、領収書や請求書などの書類をスマートフォンで撮影し、読みやすい画像に整えるWebアプリです。</p>
-        <p>現在は Cloudflare Access により、当センターが許可した方だけが利用できます。一般の方への提供は行っていません。</p>
+        <p><strong>現在は、当センターの代表者本人だけが使う試験運用の段階です。お客様や一般の方への提供は行っていません。</strong>書類の送信は、当センターが登録した端末だけができます。管理用の画面は、Cloudflare Access により、当センターが許可した方だけが利用できます。</p>
 
-        <h2>機能の提供状況</h2>
+        <h2>機能の状況</h2>
+        <p>次の機能を、当センターの代表者本人が試験的に使用しています。お客様への提供はまだ始めていません。</p>
         <ul class="sc-status">
-          <li><span class="sc-badge sc-badge-ready">提供中</span><span>書類の撮影</span></li>
-          <li><span class="sc-badge sc-badge-ready">提供中</span><span>画像の自動補正（書類の切り取り、傾き・ゆがみの補正、明るさの調整）</span></li>
-          <li><span class="sc-badge sc-badge-ready">提供中</span><span>撮り直し</span></li>
-          <li><span class="sc-badge sc-badge-ready">提供中</span><span>補正した画像の端末への保存</span></li>
-          <li><span class="sc-badge sc-badge-plan">準備中</span><span>当センターの Google Drive への保存</span></li>
-          <li><span class="sc-badge sc-badge-plan">準備中</span><span>Google Picker による保存先フォルダの選択（当センターの管理者が行います）</span></li>
-          <li><span class="sc-badge sc-badge-plan">準備中</span><span>お客様ごとの管理と、端末の登録</span></li>
+          <li><span class="sc-badge sc-badge-plan">試験運用中</span><span>書類の撮影、画像の自動補正（書類の切り取り、傾き・ゆがみの補正、明るさの調整）、撮り直し</span></li>
+          <li><span class="sc-badge sc-badge-plan">試験運用中</span><span>当センターの Google Drive への保存、端末の登録、保存先フォルダの選択（Google Picker）</span></li>
+          <li><span class="sc-badge sc-badge-plan">試験運用中</span><span>書類の区分（売上・経費・その他）の選択と、その端末から送った記録の表示</span></li>
+          <li><span class="sc-badge sc-badge-plan">試験運用中</span><span>書類の画像を見ながらの帳簿の作成と集計、資料の作成（担当者が手作業で行います）</span></li>
+          <li><span class="sc-badge sc-badge-plan">試験運用中</span><span>保存した画像の一括ダウンロードと、データの一括削除</span></li>
         </ul>
-        <p class="sc-note">提供中の機能では、撮影と補正はご利用の端末の中で行い、画像を当センターのサーバーへ送信しません。</p>
+        <p class="sc-note">撮影と補正は、ご利用の端末の中で行います。登録した端末で送信の操作をした画像だけを、当センターへ送ります。登録していない端末では、画像をその端末に保存することだけができ、当センターへは送信されません。</p>
+        <p class="sc-note">税務の相談、税額の計算、申告書の作成、申告の代理は行いません。書類の画像や帳簿の情報を、外部のAIサービスへ送信しません。</p>
 
-        <h2>Google Drive を利用する目的<span class="sc-h2-badge"><span class="sc-badge sc-badge-plan">準備中</span></span></h2>
-        <p>お客様からお預かりする書類の画像を、お客様ごとのフォルダに分けて当センターが管理するために、当センターの Google Drive を利用する予定です。</p>
+        <h2>Google Drive を利用する目的</h2>
+        <p>書類の画像をフォルダに分けて管理し、帳簿の作成に使うために、当センターの Google Drive を利用します。</p>
         <ul>
           <li>連携は、当センターの代表者が当センターの Google アカウントで行います。<strong>お客様に Google アカウントでのログインをお願いすることはありません。</strong></li>
-          <li>Google アカウントに求める権限は <code>https://www.googleapis.com/auth/drive.file</code> だけの予定です。本アプリが作成したファイルと、当センターが Google Picker で選択したフォルダを扱うための権限で、Google Drive 内のその他のファイルを閲覧・検索するためのものではありません。</li>
-          <li>お客様が本アプリから送信する書類の画像は、Google API から受け取る情報ではなく、お客様から当センターへ直接送信されるものです。本アプリは、Google Drive API を通じて保存済み書類の本文や画像を取得・解析する機能を設けていません。</li>
+          <li>Google アカウントに求める権限は <code>https://www.googleapis.com/auth/drive.file</code> だけです。本アプリが作成したファイルと、当センターが Google Picker で選択したフォルダを扱うための権限で、Google Drive 内のその他のファイルを閲覧・検索するためのものではありません。</li>
+          <li>帳簿の作成と画像の一括ダウンロードのために、本アプリ自身が保存した書類の画像を Google Drive API で取得し、当センターの担当者だけが使う管理画面で扱います。画像を自動で解析する機能は設けていません。</li>
+          <li>データの一括削除の操作をしたときは、本アプリが保存した書類の画像を Google Drive のゴミ箱へ移します。</li>
           <li>ファイルの共有設定の変更や、公開リンクの作成は行いません。</li>
           <li>Google API から受け取った情報を、広告、販売、一般化された（個人向けでない）AI・機械学習モデルの学習に使用しません。詳しくは<a href="/shorui-camera/privacy/">プライバシーポリシー</a>をご覧ください。</li>
         </ul>
