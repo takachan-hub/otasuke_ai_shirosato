@@ -495,13 +495,31 @@ p, li, dd, figcaption { line-break: strict; text-wrap: pretty; }
 .ba-arrow { align-self: center; font-size: 2.2rem; font-weight: 800; color: var(--accent-text); }
 .ba-caption { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: var(--text-note); text-align: center; }
 
-.svc-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; max-width: 960px; margin: 56px auto 0; }
+.svc-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; max-width: 960px; margin: 56px auto 0; }
 .svc-row { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 3px solid var(--green); }
 .svc-row h3 { margin: 0; font-size: 1.3rem; color: var(--green-dark); }
 .svc-row > p { margin: 0; color: var(--text-sub); }
 .svc-price { margin-top: auto !important; padding-top: 6px; color: var(--text) !important; font-weight: 700; }
 .svc-price strong { font-size: 1.25rem; color: var(--green-dark); }
 .svc-price small { color: var(--text-sub); font-weight: 400; }
+
+/* 先着3社特別価格（受付終了後の解除手順は README） */
+.offer { margin: 6px 0; padding: 20px 20px 18px; background: var(--card); border: 2px solid var(--accent); border-radius: 16px; text-align: center; }
+.offer p { margin: 0; }
+.offer .offer-badge { display: inline-block; padding: 5px 18px; border-radius: 999px; background: var(--accent-soft); border: 1px solid rgba(233, 130, 50, 0.45); color: var(--accent-ink); font-weight: 700; line-height: 1.5; }
+.offer .offer-regular { margin-top: 12px; color: var(--text-sub); font-weight: 700; }
+.offer .offer-price { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 6px; margin-top: 4px; }
+.offer-unit { font-weight: 700; font-size: 1.1rem; }
+.offer-price strong { font-size: 3.4rem; line-height: 1.1; font-weight: 800; color: var(--accent-text); white-space: nowrap; }
+.offer-price strong span { font-size: 0.45em; margin-left: 2px; }
+.offer-meta { flex-basis: 100%; }
+.offer small { color: var(--text-sub); font-weight: 400; }
+.offer-off { display: inline-block; padding: 2px 10px; border-radius: 8px; background: var(--green); color: #fff; font-style: normal; font-weight: 700; white-space: nowrap; }
+.offer .offer-keep { margin-top: 10px; color: var(--green-dark); font-weight: 700; font-size: 1.05rem; }
+.price-list .is-offer { background: var(--accent-soft); }
+.price-list .is-offer dt { color: var(--accent-ink); }
+.price-list .is-offer dt small { margin-left: 8px; white-space: nowrap; }
+.price-list .is-offer dd { margin-left: auto; color: var(--accent-text); font-size: 1.5rem; }
 .chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chip-list li { padding: 3px 12px; border-radius: 999px; background: var(--card); font-size: 0.88rem; font-weight: 700; color: var(--text-sub); }
 .section-services .more-details { background: var(--card); }
@@ -816,6 +834,7 @@ p, li, dd, figcaption { line-break: strict; text-wrap: pretty; }
   .hero h1 { font-size: 1.75rem; }
   .hero-price-main strong { font-size: 3rem; }
   .price-big strong { font-size: 3.8rem; }
+  .offer-price strong { font-size: 2.9rem; }
   .brand small { display: none; }
   .worry-main { font-size: 1.5rem; }
   .cycle-line li { font-size: 0.8rem; }
